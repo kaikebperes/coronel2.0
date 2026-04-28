@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORONEL — Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #050505;
+  --white: #f5f0e8;
+  --red: #c8000a;
+  --gray: #1a1a1a;
+  --mid: #2e2e2e;
+  --muted: #6a6a6a;
+  --border: rgba(255,255,255,0.07);
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 40px;
+  height: 64px;
+  background: var(--black);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover { color: var(--white); }
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  cursor: crosshair;
+  transition: border-color 0.2s, color 0.2s;
+  text-transform: uppercase;
+}
+
+.cart-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* HERO */
+.hero {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 20vw, 280px);
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 10vw, 140px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  max-width: 900px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+
+.hero-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 60px;
+}
+
+.hero-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.hero-cta {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 18px 48px;
+  cursor: crosshair;
+  transition: background 0.2s;
+  text-transform: uppercase;
+}
+
+.hero-cta:hover { background: #e0000c; }
+
+/* MARQUEE */
+.marquee-wrap {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  overflow: hidden;
+  background: var(--gray);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 64px;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.marquee-item span {
+  color: var(--red);
+  margin: 0 24px;
+}
+
+/* COLLECTION SECTION */
+.section {
+  padding: 80px 40px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+}
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 0.2em;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.section-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* PRODUCT GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.card {
+  background: var(--black);
+  padding: 0;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.card:hover { background: var(--gray); }
+
+.card-img {
+  aspect-ratio: 3/4;
+  background: var(--gray);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img-inner {
+  width: 60%;
+  height: 60%;
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-img-inner::before,
+.card-img-inner::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.04);
+}
+
+.card-img-inner::before {
+  width: 1px;
+  height: 100%;
+}
+
+.card-img-inner::after {
+  width: 100%;
+  height: 1px;
+}
+
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--red);
+  color: var(--white);
+  padding: 4px 8px;
+}
+
+.card-body {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.card-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.card-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card-add {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  cursor: crosshair;
+  transition: all 0.2s;
+}
+
+.card-add:hover {
+  border-color: var(--red);
+  color: var(--white);
+  background: var(--red);
+}
+
+.card-add.added {
+  border-color: rgba(255,255,255,0.2);
+  color: var(--white);
+}
+
+/* ABOUT STRIP */
+.about-strip {
+  padding: 80px 40px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 160px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+}
+
+.about-text h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.about-text p {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* CONTATO */
+.contato {
+  padding: 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.contato-info h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.contato-info p {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+.contato-ig {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.contato-ig:hover { color: var(--red); }
+
+/* FOOTER */
+footer {
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* CART */
+#cart {
+  position: fixed;
+  right: 0;
+  top: 64px;
+  width: 360px;
+  height: calc(100vh - 64px);
+  background: var(--gray);
+  border-left: 1px solid var(--border);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 900;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+#cart.show {
+  transform: translateX(0);
+}
+
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.cart-head h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+.cart-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  cursor: crosshair;
+  letter-spacing: 0.1em;
+}
+
+.cart-close:hover { color: var(--white); }
+
+#cart-items {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#cart-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+#cart-items li .item-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  flex: 1;
+}
+
+#cart-items li .item-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 12px;
+}
+
+.remove {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.remove:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.cart-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 16px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cart-total span:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cart-total span:last-child {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.checkout {
+  width: 100%;
+  padding: 16px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  cursor: crosshair;
+  transition: background 0.2s;
+  text-transform: uppercase;
+}
+
+.checkout:hover { background: #e0000c; }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  header { padding: 0 20px; }
+  .hero { padding: 60px 20px 40px; }
+  .section { padding: 60px 20px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .about-strip { grid-template-columns: 1fr; gap: 20px; padding: 40px 20px; }
+  .about-num { font-size: 80px; }
+  .contato { flex-direction: column; gap: 24px; padding: 40px 20px; align-items: flex-start; }
+  footer { padding: 20px; }
+}
+
+@media (max-width: 500px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { display: none; }
+  #cart { width: 100%; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag { animation: fadeUp 0.6s ease 0.1s both; }
+.hero h1 { animation: fadeUp 0.7s ease 0.2s both; }
+.hero-footer { animation: fadeUp 0.7s ease 0.4s both; }
+
+.card {
+  animation: fadeUp 0.5s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+.card:nth-child(7) { animation-delay: 0.35s; }
+.card:nth-child(8) { animation-delay: 0.4s; }
+.card:nth-child(9) { animation-delay: 0.45s; }
+.card:nth-child(10) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#home" class="logo">CORON<span>E</span>L</a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#colecao">Coleção</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      CARRINHO [<span id="count">0</span>]
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg-text">CORONEL</div>
+
+  <div class="hero-tag">Coleção 2026</div>
+
+  <h1>Estilo de<br>autoridade.<br><em>Atitude</em><br>de rua.</h1>
+
+  <div class="hero-footer">
+    <p class="hero-sub">Streetwear minimalista com<br>presença forte. Feito pra quem<br>não precisa gritar pra ser ouvido.</p>
+    <button class="hero-cta" onclick="document.getElementById('colecao').scrollIntoView({behavior:'smooth'})">
+      Ver coleção
+    </button>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Streetwear<span>×</span>Autoridade<span>×</span>Atitude<span>×</span>Minimalismo<span>×</span>Qualidade<span>×</span>Rua<span>×</span></span>
+    <span class="marquee-item">Streetwear<span>×</span>Autoridade<span>×</span>Atitude<span>×</span>Minimalismo<span>×</span>Qualidade<span>×</span>Rua<span>×</span></span>
+    <span class="marquee-item">Streetwear<span>×</span>Autoridade<span>×</span>Atitude<span>×</span>Minimalismo<span>×</span>Qualidade<span>×</span>Rua<span>×</span></span>
+  </div>
+</div>
+
+<!-- COLEÇÃO -->
+<section id="colecao" class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-num">001</div>
+      <h2 class="section-title">Coleção</h2>
+    </div>
+    <span class="section-count">10 peças</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-inner"></div>
+        <span class="card-badge">Destaque</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Jaqueta Militar</div>
+        <div class="card-price">R$ 299</div>
+        <button class="card-add" onclick="addToCart(this, 'Jaqueta Militar', 299)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Hoodie Oversized</div>
+        <div class="card-price">R$ 199</div>
+        <button class="card-add" onclick="addToCart(this, 'Hoodie Oversized', 199)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Calça Cargo</div>
+        <div class="card-price">R$ 159</div>
+        <button class="card-add" onclick="addToCart(this, 'Calça Cargo', 159)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Camiseta Minimal</div>
+        <div class="card-price">R$ 89</div>
+        <button class="card-add" onclick="addToCart(this, 'Camiseta Minimal', 89)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Moletom Street</div>
+        <div class="card-price">R$ 179</div>
+        <button class="card-add" onclick="addToCart(this, 'Moletom Street', 179)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-inner"></div>
+        <span class="card-badge">Novo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Jaqueta Tactical Black</div>
+        <div class="card-price">R$ 329</div>
+        <button class="card-add" onclick="addToCart(this, 'Jaqueta Tactical Black', 329)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Hoodie Urban Core</div>
+        <div class="card-price">R$ 209</div>
+        <button class="card-add" onclick="addToCart(this, 'Hoodie Urban Core', 209)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Calça Cargo Pro Max</div>
+        <div class="card-price">R$ 189</div>
+        <button class="card-add" onclick="addToCart(this, 'Calça Cargo Pro Max', 189)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><div class="card-img-inner"></div></div>
+      <div class="card-body">
+        <div class="card-name">Camiseta Street Heavy</div>
+        <div class="card-price">R$ 99</div>
+        <button class="card-add" onclick="addToCart(this, 'Camiseta Street Heavy', 99)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-inner"></div>
+        <span class="card-badge">Kit</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Kit Premium Coronel</div>
+        <div class="card-price">R$ 449</div>
+        <button class="card-add" onclick="addToCart(this, 'Kit Premium Coronel', 449)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <div class="about-num">25</div>
+  <div class="about-text">
+    <h2>Peças que<br>falam mais<br>que palavras.</h2>
+    <p>Cada detalhe projetado com intenção.<br>
+    Cada corte, um manifesto.<br>
+    Feito para quem vive a rua<br>sem pedir licença.</p>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="contato-info">
+    <h2>Fale com<br>a Coronel</h2>
+    <p>Nos encontre no Instagram</p>
+  </div>
+  <a href="https://instagram.com/coronelroupas" class="contato-ig" target="_blank">@coronelroupas</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CORONEL</div>
+  <div class="footer-copy">© 2026 — Todos os direitos reservados</div>
+</footer>
+
+<!-- CARRINHO -->
+<div id="cart">
+  <div class="cart-head">
+    <h3>Carrinho</h3>
+    <button class="cart-close" onclick="toggleCart()">FECHAR ×</button>
+  </div>
+
+  <ul id="cart-items"></ul>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span>R$ <span id="total">0</span></span>
+    </div>
+    <button class="checkout" onclick="checkout()">Finalizar via Pix</button>
+  </div>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(btn, name, price) {
+  cart.push({name, price});
+  updateCart();
+  btn.textContent = '✓ Adicionado';
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = '+ Adicionar';
+    btn.classList.remove('added');
+  }, 1500);
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById('cart-items');
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span class="item-name">${item.name}</span>
+      <span class="item-price">R$ ${item.price}</span>
+      <button class="remove" onclick="removeItem(${i})">×</button>
+    `;
+    list.appendChild(li);
+  });
+
+  document.getElementById('total').textContent = total;
+  document.getElementById('count').textContent = cart.length;
+}
+
+function toggleCart() {
+  document.getElementById('cart').classList.toggle('show');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  alert('Pix gerado! Total: R$ ' + document.getElementById('total').textContent);
+}
+</script>
+
+</body>
+</html>
